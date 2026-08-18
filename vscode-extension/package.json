@@ -1,0 +1,91 @@
+{
+  "name": "drawio-viewer",
+  "displayName": "Draw.io Viewer",
+  "description": "Preview Draw.io (.drawio / .dio) diagrams inside VS Code.",
+  "version": "0.1.0",
+  "publisher": "cqm0609",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cqm0609/cqm0609.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "drawio",
+    "draw.io",
+    "diagrams.net",
+    "diagram",
+    "preview"
+  ],
+  "activationEvents": [
+    "onCustomEditor:drawioViewer.preview"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "drawioViewer.preview",
+        "displayName": "Draw.io Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.drawio"
+          },
+          {
+            "filenamePattern": "*.dio"
+          },
+          {
+            "filenamePattern": "*.drawio.xml"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "drawioViewer.openPreview",
+        "title": "Draw.io: Open Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "drawioViewer.reopenWithEditor",
+        "title": "Draw.io: Reopen With Text Editor"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "drawioViewer.openPreview",
+          "when": "resourceExtname == .drawio || resourceExtname == .dio",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "drawioViewer.openPreview",
+          "when": "resourceExtname == .drawio || resourceExtname == .dio",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node --test out/renderer.test.js",
+    "package": "vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "typescript": "^5.7.2"
+  }
+}
